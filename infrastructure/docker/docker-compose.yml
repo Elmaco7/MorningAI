@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: morningai_postgres
+    environment:
+      POSTGRES_USER: morningai
+      POSTGRES_PASSWORD: morningai
+      POSTGRES_DB: morningai
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - morningai_network
+
+  redis:
+    image: redis:7
+    container_name: morningai_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - morningai_network
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: morningai_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@morningai.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - morningai_network
+
+networks:
+  morningai_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
