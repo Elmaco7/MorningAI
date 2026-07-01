@@ -7,6 +7,10 @@ __pycache__/
 # Env
 .env
 
+!.env.example
+
+infrastructure/docker/.env.docker
+
 # Virtual env
 .venv/
 
