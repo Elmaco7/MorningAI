@@ -10,11 +10,22 @@ __pycache__/
 # Virtual env
 .venv/
 
-# Logs
-logs/
+# =========================
+# Logs (struttura mantenuta, file ignorati)
+# =========================
+logs/*
+!logs/.gitkeep
 
-# Data
-data/
+# =========================
+# Data (struttura mantenuta, file ignorati)
+# =========================
+data/*
+!data/.gitkeep
+!data/raw/.gitkeep
+!data/clean/.gitkeep
+!data/embeddings/.gitkeep
+!data/summaries/.gitkeep
+!data/archive/.gitkeep
 
 # IDE
 .vscode/
